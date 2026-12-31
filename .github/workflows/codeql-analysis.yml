@@ -13,7 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        version: [1.23, 1.24, 1.25]
+        # Scan the repository, including the Vault module's Go 1.26 minimum.
+        version: ['1.26', '1.27']
     permissions:
       actions: read
       contents: read
