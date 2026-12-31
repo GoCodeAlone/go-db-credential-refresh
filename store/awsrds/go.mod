@@ -4,7 +4,7 @@ go 1.25.0
 
 require (
 	bou.ke/monkey v1.0.2
-	github.com/GoCodeAlone/go-db-credential-refresh v1.3.0
+	github.com/GoCodeAlone/go-db-credential-refresh v1.4.0
 	github.com/aws/aws-sdk-go-v2 v1.39.0
 	github.com/aws/aws-sdk-go-v2/credentials v1.18.10
 	github.com/aws/aws-sdk-go-v2/feature/rds/auth v1.6.6
