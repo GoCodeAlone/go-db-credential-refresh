@@ -24,6 +24,13 @@ but users can register anything that implements
 
 ## Installation
 
+The root driver and AWS RDS store require Go 1.25 or newer; the Vault store
+requires Go 1.26 or newer. The bundled pgx v5.14.1 supports PostgreSQL 15 and
+newer. Upgrade PostgreSQL 14 deployments before adopting this pgx update.
+With pgx, `sslmode=verify-ca` without a configured root CA now also verifies
+the server host name. Do not weaken TLS to work around host name validation.
+The separate `pq` and MySQL drivers retain their existing behavior.
+
 ```shell
 go get -u github.com/davepgreene/go-db-credential-refresh
 ```

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/url"
 	"slices"
+	"strings"
 
 	"github.com/go-sql-driver/mysql"
 )
@@ -64,7 +65,9 @@ func PgFormatter(username, password, host string, port int, db string, opts map[
 		o.Set(k, v)
 	}
 
-	u.RawQuery = o.Encode()
+	// PostgreSQL connection URIs use percent encoding, not HTML form encoding.
+	// In libpq-compatible parsers, a query '+' is literal rather than a space.
+	u.RawQuery = strings.ReplaceAll(o.Encode(), "+", "%20")
 
 	return u.String()
 }
