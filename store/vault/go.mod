@@ -2,10 +2,8 @@ module github.com/GoCodeAlone/go-db-credential-refresh/store/vault
 
 go 1.26.0
 
-replace github.com/GoCodeAlone/go-db-credential-refresh => ../../
-
 require (
-	github.com/GoCodeAlone/go-db-credential-refresh v1.3.0
+	github.com/GoCodeAlone/go-db-credential-refresh v1.4.0
 	github.com/hashicorp/vault-client-go v0.4.3
 	github.com/testcontainers/testcontainers-go v0.38.0
 	github.com/testcontainers/testcontainers-go/modules/postgres v0.38.0
