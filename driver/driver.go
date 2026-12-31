@@ -3,7 +3,7 @@ package driver
 import (
 	"database/sql/driver"
 	"fmt"
-	"sort"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -96,7 +96,7 @@ func drivers() []string {
 		drivers = append(drivers, k)
 	}
 
-	sort.Strings(drivers)
+	slices.Sort(drivers)
 
 	return drivers
 }
@@ -127,7 +127,6 @@ func mysqlDriver() *Driver {
 		AuthError: MySQLAuthError,
 	}
 }
-
 
 func pgxV5Driver() *Driver {
 	return &Driver{

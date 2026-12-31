@@ -78,6 +78,16 @@ linters:
       - legacy
       - std-error-handling
     rules:
+      # These two published package identifiers predate the directory naming
+      # rule. Renaming them would break existing unaliased imports.
+      - linters:
+          - revive
+        path: '^store/vault/auth/[^/]+\.go$'
+        text: '^package-directory-mismatch: package name "vaultauth" does not match directory name "auth"$'
+      - linters:
+          - revive
+        path: '^store/vault/credentials/[^/]+\.go$'
+        text: '^package-directory-mismatch: package name "vaultcredentials" does not match directory name "credentials"$'
       - linters:
           - bodyclose
           - funlen
